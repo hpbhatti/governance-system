@@ -16902,7 +16902,7 @@ function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
       sheetTitle: 'Timesheet', worker: 'Worker', month: 'Month', approver: 'Approver', status: 'Status', hash: 'Content hash',
       tDays: 'Days present', tLeave: 'Leave days', tAbsent: 'Absent days', tLate: 'Late days', tWorked: 'Worked', tExpected: 'Expected', tDiff: 'Difference', tOt: 'Overtime', tMissing: 'Missing check-out',
       colDate: 'Date', colIn: 'Check in', colOut: 'Check out', colNet: 'Net', colNotes: 'Notes', workDone: 'Work completed this month',
-      f_late: 'Late', f_early: 'Left early', f_missing: 'No check-out', f_newdev: 'New device', f_corrected: 'Corrected', f_overtime: 'Overtime', f_weekend: 'Weekend', f_leave: 'Leave',
+      f_late: 'Late', f_early: 'Left early', f_short: 'Short day', f_outside: 'Outside window', f_longspan: 'Long span', tShort: 'Short days', f_missing: 'No check-out', f_newdev: 'New device', f_corrected: 'Corrected', f_overtime: 'Overtime', f_weekend: 'Weekend', f_leave: 'Leave',
       sigs: 'Signatures', sigEmp: 'Worker', sigMgr: 'Manager', sigAdm: 'Admin', signedOn: 'signed',
       signHead: 'Approve and sign', signStep1: 'Step 1. Send a one-time code to your email.', sendCode: 'Send me a code', codeSent: 'The code was sent to your email. It is valid for 10 minutes.',
       signStep2: 'Step 2. Enter the code and draw your signature.', code: 'Code (6 digits)', draw: 'Draw your signature in the box', clear: 'Clear', approveBtn: 'Approve and sign',
@@ -16947,7 +16947,7 @@ function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
       sheetTitle: 'الكشف', worker: 'الموظف', month: 'الشهر', approver: 'المعتمِد', status: 'الحالة', hash: 'بصمة المحتوى',
       tDays: 'أيام الحضور', tLeave: 'أيام الإجازة', tAbsent: 'أيام الغياب', tLate: 'أيام التأخر', tWorked: 'ساعات العمل', tExpected: 'المتوقع', tDiff: 'الفرق', tOt: 'الإضافي', tMissing: 'بدون انصراف',
       colDate: 'التاريخ', colIn: 'الحضور', colOut: 'الانصراف', colNet: 'الصافي', colNotes: 'ملاحظات', workDone: 'الأعمال المنجزة هذا الشهر',
-      f_late: 'متأخر', f_early: 'انصراف مبكر', f_missing: 'بدون انصراف', f_newdev: 'جهاز جديد', f_corrected: 'مصحَّح', f_overtime: 'إضافي', f_weekend: 'عطلة أسبوعية', f_leave: 'إجازة',
+      f_late: 'متأخر', f_early: 'انصراف مبكر', f_short: 'يوم ناقص', f_outside: 'خارج النطاق', f_longspan: 'مدة طويلة', tShort: 'أيام ناقصة', f_missing: 'بدون انصراف', f_newdev: 'جهاز جديد', f_corrected: 'مصحَّح', f_overtime: 'إضافي', f_weekend: 'عطلة أسبوعية', f_leave: 'إجازة',
       sigs: 'التواقيع', sigEmp: 'الموظف', sigMgr: 'المدير', sigAdm: 'المسؤول', signedOn: 'وقّع',
       signHead: 'الاعتماد والتوقيع', signStep1: 'الخطوة 1. أرسل رمزاً لمرة واحدة إلى بريدك.', sendCode: 'أرسل لي رمزاً', codeSent: 'تم إرسال الرمز إلى بريدك. صالح لمدة 10 دقائق.',
       signStep2: 'الخطوة 2. أدخل الرمز وارسم توقيعك.', code: 'الرمز (6 أرقام)', draw: 'ارسم توقيعك داخل المربع', clear: 'مسح', approveBtn: 'اعتماد وتوقيع',
@@ -17132,11 +17132,11 @@ function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
   /* ---------------- review and sign a timesheet ---------------- */
   function sheetHtml(c) {
     var tt = c.totals || {};
-    var tiles = [[L('tDays'), tt.days], [L('tLeave'), tt.leave], [L('tAbsent'), tt.absent], [L('tLate'), tt.late], [L('tMissing'), tt.missing], [L('tWorked'), hmm(tt.workedMin)], [L('tExpected'), hmm(tt.expectedMin)], [L('tDiff'), hmm(tt.diffMin)], [L('tOt'), hmm(tt.otMin)]];
+    var tiles = [[L('tDays'), tt.days], [L('tLeave'), tt.leave], [L('tAbsent'), tt.absent], (c.settings && c.settings.flex ? [L('tShort'), tt.short || 0] : [L('tLate'), tt.late]), [L('tMissing'), tt.missing], [L('tWorked'), hmm(tt.workedMin)], [L('tExpected'), hmm(tt.expectedMin)], [L('tDiff'), hmm(tt.diffMin)], [L('tOt'), hmm(tt.otMin)]];
     var h = '<div class="attr-tiles">' + tiles.map(function (x) { return '<div class="attr-tile"><b>' + E(x[1]) + '</b><span>' + E(x[0]) + '</span></div>'; }).join('') + '</div>';
     h += '<div class="attr-scroll"><table class="attr-tbl"><thead><tr><th>' + E(L('colDate')) + '</th><th>' + E(L('colIn')) + '</th><th>' + E(L('colOut')) + '</th><th>' + E(L('colNet')) + '</th><th>' + E(L('colNotes')) + '</th></tr></thead><tbody>' +
       (c.rows || []).map(function (r) {
-        var fl = (r.flags || []).map(function (f) { var cls = (f === 'late' || f === 'missing' || f === 'early') ? 'r' : (f === 'newdev' || f === 'corrected' || f === 'overtime') ? 'w' : ''; return '<span class="attr-chip ' + cls + '">' + E(L('f_' + f)) + '</span>'; }).join('');
+        var fl = (r.flags || []).map(function (f) { var cls = (f === 'late' || f === 'missing' || f === 'early' || f === 'outside' || f === 'longspan') ? 'r' : (f === 'newdev' || f === 'corrected' || f === 'overtime' || f === 'short') ? 'w' : ''; return '<span class="attr-chip ' + cls + '">' + E(L('f_' + f)) + '</span>'; }).join('');
         return '<tr><td>' + E(r.d) + '</td><td>' + E(r.leave ? '–' : (r.in || '–')) + '</td><td>' + E(r.leave ? '–' : (r.out || '–')) + '</td><td>' + E(r.net != null ? hmm(r.net) : '–') + '</td><td>' + fl + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     if (c.showWork && c.work && c.work.length) h += '<div class="attr-note" style="font-weight:600;margin-bottom:4px">' + E(L('workDone')) + ' (' + c.work.length + ')</div><div class="attr-scroll" style="max-height:140px"><table class="attr-tbl"><tbody>' +
@@ -17310,6 +17310,335 @@ function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
   var tries = 0;
   (function boot() { if (_authUser) { refresh(true); } else if (tries++ < 60) { setTimeout(boot, 2000); } })();
   setInterval(function () { if (_authUser && document.visibilityState === 'visible') refresh(true); }, 120000);
+})();
+</script>
+
+<!-- ===================== REMOTE ATTENDANCE: fix records and flexible hours (Admin) — added block =====================
+     Separate from all existing code. Everything here uses the prefix "attrx".
+     It adds (1) a red label and a grey counter on the Remote workers list, (2) a list of days that need attention
+     (no check-out, no record) inside "Days and corrections", (3) pressable dates in the day table, (4) automatic fill-in of
+     the day's existing times in the correction form, and (5) a "Flexible hours" section in the settings window.
+     It reads data through the existing "a_records" and "a_overview" actions. Saving a correction still uses the existing form
+     and the existing "a_correct" action. Flexible hours are saved with the existing "a_settings" action. ================================ -->
+<style id="attrx-style">
+  .attrx-lblwrap { margin-top: 5px; }
+  .attrx-lbl { cursor: pointer; font-family: inherit; font-size: 11.5px; line-height: 1.5; }
+  .attrx-lbl:hover { filter: brightness(0.96); }
+  .attrx-cnt { display: inline-block; margin-top: 5px; background: var(--line); color: var(--ink-muted); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+  .attrx-alert { background: var(--red-bg); border: 1px solid rgba(176, 69, 64, 0.3); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+  .attrx-alert-h { font-size: 13px; font-weight: 600; color: var(--red); margin-bottom: 4px; }
+  .attrx-grp { font-size: 13px; color: var(--red); line-height: 1.9; }
+  .attrx-date { background: none; border: 0; padding: 0 2px; margin: 0 2px; font: inherit; color: var(--red); text-decoration: underline; cursor: pointer; }
+  .attrx-date:hover { filter: brightness(0.85); }
+  .attrx-tdate { color: var(--accent); }
+  .attrx-flash { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 12px; }
+  .attrx-flex { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; background: var(--bg); }
+</style>
+<script id="attrx-script">
+(function () {
+  'use strict';
+  var FN = SUPABASE_URL + '/functions/v1/attendance';
+
+  /* ---------------- text (English + Arabic) ---------------- */
+  var T = {
+    en: {
+      lbl1: '⚠ 1 day needs attention', lblN: '⚠ {0} days need attention',
+      cnt1: '1 corrected day this month', cntN: '{0} corrected days this month',
+      alertHead: '⚠ Days that need attention', gMissing: 'No check-out:', gNoRec: 'No record:',
+      alertHint: 'Press a date to correct it. For a day with no record, ask the worker first, then type both times and the reason.',
+      fillNote: 'The times are filled in from the record. Change only what is wrong.',
+      noRecNote: 'There is no record for this day. Type both times and the reason.',
+      flexHead: 'Flexible hours', flexOn: 'Flexible hours are on', flexOff: 'Flexible hours are off. The system works as before: Late and Left early.',
+      flexOnHint: 'The new rules apply to all remote workers: Short day, Outside window and Long span.',
+      fStart: 'Window starts', fEnd: 'Window ends', fReq: 'Required net hours per day', fSpan: 'Maximum hours from check-in to check-out',
+      fSave: 'Save flexible hours', fSaved: 'Saved.', fLoading: 'Loading…', fBad: 'Please check the values. The window must end after it starts.'
+    },
+    ar: {
+      lbl1: '⚠ يوم واحد يحتاج إلى مراجعة', lbl2: '⚠ يومان يحتاجان إلى مراجعة', lblFew: '⚠ {0} أيام تحتاج إلى مراجعة', lblN: '⚠ {0} يومًا يحتاج إلى مراجعة',
+      cnt1: 'يوم واحد مصحَّح هذا الشهر', cnt2: 'يومان مصحَّحان هذا الشهر', cntFew: '{0} أيام مصحَّحة هذا الشهر', cntN: '{0} يومًا مصحَّحًا هذا الشهر',
+      alertHead: '⚠ أيام تحتاج إلى مراجعة', gMissing: 'بدون انصراف:', gNoRec: 'بدون سجل:',
+      alertHint: 'اضغط على التاريخ لتصحيحه. لليوم بدون سجل، اسأل الموظف أولًا ثم اكتب الوقتين والسبب.',
+      fillNote: 'عُبّئت الأوقات من السجل. غيّر فقط ما هو خاطئ.',
+      noRecNote: 'لا يوجد سجل لهذا اليوم. اكتب وقت الحضور والانصراف والسبب.',
+      flexHead: 'ساعات العمل المرنة', flexOn: 'ساعات العمل المرنة مفعّلة', flexOff: 'ساعات العمل المرنة متوقفة. يعمل النظام كما قبل: تأخر وانصراف مبكر.',
+      flexOnHint: 'تُطبَّق القواعد الجديدة على جميع العاملين عن بُعد: يوم ناقص، خارج النطاق، مدة طويلة.',
+      fStart: 'بداية النطاق', fEnd: 'نهاية النطاق', fReq: 'عدد الساعات الصافية المطلوبة يوميًا', fSpan: 'أقصى عدد ساعات من الحضور إلى الانصراف',
+      fSave: 'حفظ الساعات المرنة', fSaved: 'تم الحفظ.', fLoading: 'جارٍ التحميل…', fBad: 'يرجى التحقق من القيم. يجب أن تنتهي النافذة بعد بدايتها.'
+    }
+  };
+  function isArx() { return typeof currentLang !== 'undefined' && currentLang === 'ar'; }
+  function X(k, a) { var s = (T[isArx() ? 'ar' : 'en'][k]) || T.en[k] || k; return a == null ? s : s.replace('{0}', a); }
+  function esc(s) { return escapeHtml(s == null ? '' : String(s)); }
+  function lblText(n) {
+    if (!isArx()) return n === 1 ? X('lbl1') : X('lblN', n);
+    return n === 1 ? X('lbl1') : n === 2 ? X('lbl2') : n <= 10 ? X('lblFew', n) : X('lblN', n);
+  }
+  function cntText(n) {
+    if (!isArx()) return n === 1 ? X('cnt1') : X('cntN', n);
+    return n === 1 ? X('cnt1') : n === 2 ? X('cnt2') : n <= 10 ? X('cntFew', n) : X('cntN', n);
+  }
+  function fmtDay(d) {
+    try { return new Date(d + 'T12:00:00Z').toLocaleDateString(isArx() ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }); }
+    catch (e) { return d; }
+  }
+
+  /* ---------------- dates (Saudi time, UTC+3) ---------------- */
+  function p2(n) { return String(n).padStart(2, '0'); }
+  function ksaToday() { return new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10); }
+  function prevMonthOf(m) { var y = +m.slice(0, 4), mo = +m.slice(5, 7); return mo === 1 ? (y - 1) + '-12' : y + '-' + p2(mo - 1); }
+  function daysIn(m) { return new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)).getUTCDate(); }
+  function dow(d) { return new Date(d + 'T12:00:00Z').getUTCDay(); }
+  function addDays(d, n) { return new Date(new Date(d + 'T12:00:00Z').getTime() + n * 86400000).toISOString().slice(0, 10); }
+
+  /* ---------------- server call (same call as the existing Remote workers page) ---------------- */
+  async function call(action, body) {
+    var sess = await supabaseClient.auth.getSession();
+    var jwt = sess && sess.data && sess.data.session && sess.data.session.access_token;
+    if (!jwt) throw { code: 'no_session' };
+    var payload = JSON.stringify(Object.assign({ action: action }, body || {})), t0 = Date.now();
+    function send(withRegion) {
+      var h = { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + jwt };
+      if (withRegion) h['x-region'] = 'ap-northeast-2';
+      return fetch(FN, { method: 'POST', headers: h, body: payload });
+    }
+    var r;
+    try { r = await send(window._attxRegionOn !== false); }
+    catch (netErr) { if (window._attxRegionOn !== false && Date.now() - t0 < 4000) { window._attxRegionOn = false; r = await send(false); } else throw netErr; }
+    var j = {}; try { j = await r.json(); } catch (e) {}
+    if (!r.ok) throw { code: j.error || 'server_error', status: r.status, data: j };
+    return j;
+  }
+
+  /* ---------------- the working-day rules (from the overview) ---------------- */
+  var OV = { at: 0, loading: false, promise: null, weekend: [5, 6], hol: {}, enabled: {}, flex: null };
+  function loadOv() {
+    if (OV.loading) return OV.promise;
+    if (OV.at && Date.now() - OV.at < 60000) return Promise.resolve();
+    OV.loading = true;
+    OV.promise = call('a_overview', {}).then(function (r) {
+      var s = (r && r.settings) || {};
+      OV.weekend = Array.isArray(s.weekend_days) ? s.weekend_days : [5, 6];
+      OV.hol = {}; (Array.isArray(s.holidays) ? s.holidays : []).forEach(function (h) { if (h && h.date) OV.hol[h.date] = 1; });
+      OV.enabled = {}; ((r && r.members) || []).forEach(function (m) { if (m && m.id && m.enabledAt) OV.enabled[m.id] = new Date(new Date(m.enabledAt).getTime() + 3 * 3600000).toISOString().slice(0, 10); });
+      OV.flex = { on: s.flex_hours === true, start: s.flex_window_start || '06:00', end: s.flex_window_end || '22:00', req: s.flex_required_hours || 8, span: s.flex_max_span_hours || 12 };
+      OV.at = Date.now();
+    }).catch(function (e) { console.error('attrx overview', e); }).then(function () { OV.loading = false; });
+    return OV.promise;
+  }
+  // working days up to yesterday, from the day remote work started, that have no row at all (no check-in, no leave)
+  function noRecordDays(id, month, have) {
+    var first = month + '-01', last = month + '-' + p2(daysIn(month)), yest = addDays(ksaToday(), -1);
+    var from = OV.enabled[id] && OV.enabled[id] > first ? OV.enabled[id] : first, to = last < yest ? last : yest, out = [];
+    for (var d = from; d <= to; d = addDays(d, 1)) {
+      if (OV.weekend.indexOf(dow(d)) >= 0 || OV.hol[d]) continue;
+      if (have[d]) continue;
+      out.push(d);
+    }
+    return out;
+  }
+
+  /* ---------------- 1. red label and grey counter on the Remote workers list ---------------- */
+  var cache = {};   // memberId -> { days: [{ d, m, k }], corr, at, loading, promise }
+  var STALE_MS = 90000;
+
+  function loadMember(id) {
+    var e = cache[id] || (cache[id] = { days: null, corr: 0, at: 0, loading: false, promise: null });
+    if (e.loading) return e.promise;
+    e.loading = true;
+    e.promise = (async function () {
+      try {
+        await loadOv();
+        var cur = ksaToday().slice(0, 7), months = [prevMonthOf(cur), cur];
+        var rs = await Promise.all(months.map(function (m) {
+          return call('a_records', { memberId: id, month: m }).then(function (r) { return { m: m, r: r }; }, function () { return null; });
+        }));
+        if (rs.every(function (x) { return !x; })) return;               // nothing could be read: keep what we had
+        var days = [], corr = 0;
+        rs.forEach(function (x) {
+          if (!x) return;
+          var rows = (x.r && x.r.content && x.r.content.rows) || [];
+          if (x.m === cur) rows.forEach(function (row) { if ((row.flags || []).indexOf('corrected') >= 0) corr++; });
+          var sh = x.r && x.r.sheet;
+          if (sh && sh.status !== 'draft') return;                         // a signed month cannot be corrected here
+          var have = {};
+          rows.forEach(function (row) {
+            if (row.leave || row.in) have[row.d] = 1;
+            if ((row.flags || []).indexOf('missing') >= 0) days.push({ d: row.d, m: x.m, k: 'missing' });
+          });
+          noRecordDays(id, x.m, have).forEach(function (d) { days.push({ d: d, m: x.m, k: 'norec' }); });
+        });
+        days.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+        e.days = days; e.corr = corr; e.at = Date.now();
+      } catch (err) { console.error('attrx load', err); }
+      finally { e.loading = false; }
+    })();
+    return e.promise.then(function () { paintLabels(); });
+  }
+  function invalidate(id) {
+    var e = cache[id]; if (!e) return;
+    var go = function () { e.at = 0; loadMember(id); };
+    if (e.loading && e.promise) e.promise.then(go); else go();
+  }
+  function paintLabels() {
+    var root = document.getElementById('attr-root'); if (!root) return;
+    root.querySelectorAll('tbody tr').forEach(function (tr) {
+      var btn = tr.querySelector('button[onclick^="attrOpenRecords("]'); if (!btn) return;
+      var mt = /attrOpenRecords\('([^']+)'/.exec(btn.getAttribute('onclick') || ''); if (!mt) return;
+      var id = mt[1], c = cache[id];
+      if (!c || (!c.loading && Date.now() - c.at > STALE_MS)) loadMember(id);
+      var days = (c && c.days) || [], corr = (c && c.corr) || 0, td = tr.cells[0]; if (!td) return;
+      var wrap = td.querySelector('.attrx-lblwrap');
+      var sig = (isArx() ? 'ar' : 'en') + '|' + days.map(function (x) { return x.d + x.k; }).join(',') + '|' + corr;
+      if (wrap && wrap.getAttribute('data-sig') === sig) return;
+      if (wrap) wrap.remove();
+      if (!days.length && !corr) return;
+      wrap = document.createElement('div'); wrap.className = 'attrx-lblwrap'; wrap.setAttribute('data-sig', sig);
+      wrap.innerHTML = (days.length ? '<button type="button" class="badge red attrx-lbl" data-id="' + esc(id) + '" data-month="' + esc(days[0].m) + '">' + esc(lblText(days.length)) + '</button>' : '') +
+        (corr ? '<div><span class="attrx-cnt">' + esc(cntText(corr)) + '</span></div>' : '');
+      td.appendChild(wrap);
+    });
+  }
+
+  /* ---------------- 2, 3 and 4. inside "Days and corrections" ---------------- */
+  function dayRows(body) {
+    var table = body.querySelector('.attr-tbl'), rows = {}, missing = [], today = ksaToday();
+    if (!table) return { rows: rows, missing: missing };
+    table.querySelectorAll('tbody tr').forEach(function (tr) {
+      var c = tr.cells; if (c.length < 4) return;
+      var d = c[0].textContent.trim(), i = c[1].textContent.trim(), o = c[2].textContent.trim();
+      rows[d] = { i: i, o: o };
+      if (/^\d{2}:\d{2}/.test(i) && !/^\d{2}:\d{2}/.test(o) && d < today) missing.push(d);
+    });
+    return { rows: rows, missing: missing };
+  }
+  function fill(body, rows) {
+    var di = body.querySelector('#attr-c-date'), ii = body.querySelector('#attr-c-in'), oi = body.querySelector('#attr-c-out'), note = body.querySelector('#attrx-note');
+    if (!di || !ii || !oi) return;
+    var r = rows[di.value];
+    if (!r) {                                                           // a day with no record: both times start empty
+      ii.value = ''; oi.value = '';
+      if (note) { note.textContent = X('noRecNote'); note.style.display = di.value ? '' : 'none'; }
+      return;
+    }
+    ii.value = /^\d{2}:\d{2}/.test(r.i) ? r.i.slice(0, 5) : '';
+    oi.value = /^\d{2}:\d{2}/.test(r.o) ? r.o.slice(0, 5) : '';
+    if (note) { note.textContent = X('fillNote'); note.style.display = ii.value ? '' : 'none'; }
+  }
+  function datesHtml(list, focus) {
+    return list.map(function (d) { return '<button type="button" class="attrx-date" data-d="' + esc(d) + '" data-f="' + focus + '">' + esc(fmtDay(d)) + '</button>'; }).join(' · ');
+  }
+  function paintAlert(body, info, norec) {
+    var al = body.querySelector('#attrx-alert'); if (!al) return;
+    var h = '';
+    if (info.missing.length) h += '<div class="attrx-grp"><b>' + esc(X('gMissing')) + '</b> ' + datesHtml(info.missing, 'out') + '</div>';
+    if (norec.length) h += '<div class="attrx-grp"><b>' + esc(X('gNoRec')) + '</b> ' + datesHtml(norec, 'in') + '</div>';
+    al.style.display = h ? '' : 'none';
+    al.innerHTML = '<div class="attrx-alert-h">' + esc(X('alertHead')) + '</div>' + h + '<div class="attr-note" style="margin-top:3px">' + esc(X('alertHint')) + '</div>';
+  }
+  function scanModal() {
+    var modal = document.getElementById('modal'); if (!modal || !modal.classList.contains('active')) return;
+    var body = document.getElementById('modal-body'); if (!body) return;
+    var di = body.querySelector('#attr-c-date'); if (!di) return;            // not the correction screen, or the month is signed
+    if (body.querySelector('#attrx-alert')) return;                          // already prepared
+    var info = dayRows(body);
+    var sv = body.querySelector('button[onclick^="attrSaveCorrection("]'), who = sv ? /attrSaveCorrection\('([^']+)','([^']+)'\)/.exec(sv.getAttribute('onclick') || '') : null;
+    var al = document.createElement('div'); al.id = 'attrx-alert'; al.className = 'attrx-alert'; al.style.display = 'none';
+    var tiles = body.querySelector('.attr-tiles');
+    if (tiles && tiles.parentNode) tiles.parentNode.insertBefore(al, tiles); else body.insertBefore(al, body.firstChild);
+    paintAlert(body, info, []);
+    if (who) loadOv().then(function () {                                    // the days with no record need the holidays and the start date
+      var have = {}; Object.keys(info.rows).forEach(function (d) { have[d] = 1; });
+      if (document.getElementById('attrx-alert') === al) paintAlert(body, info, noRecordDays(who[1], who[2], have));
+    });
+    // pressable dates in the day table (for a wrong time)
+    body.querySelectorAll('.attr-tbl tbody tr').forEach(function (tr) {
+      var c = tr.cells[0]; if (!c || c.querySelector('.attrx-date')) return;
+      var d = c.textContent.trim(); if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+      c.innerHTML = '<button type="button" class="attrx-date attrx-tdate" data-d="' + esc(d) + '" data-f="in">' + esc(d) + '</button>';
+    });
+    var grid = di.closest('.attr-grid2');
+    if (grid && !body.querySelector('#attrx-note')) {
+      var n = document.createElement('div'); n.id = 'attrx-note'; n.className = 'attr-note'; n.style.cssText = 'margin:-4px 0 8px;display:none'; n.textContent = X('fillNote');
+      grid.parentNode.insertBefore(n, grid.nextSibling);
+    }
+    di._attrxRows = info.rows;
+    var onDate = function () { fill(body, di._attrxRows || {}); };
+    di.addEventListener('change', onDate); di.addEventListener('input', onDate);
+    onDate();                                                                // the form opens with the real times of its first date
+  }
+
+  /* ---------------- 5. "Flexible hours" section in the settings window ---------------- */
+  function scanSettings() {
+    var modal = document.getElementById('modal'); if (!modal || !modal.classList.contains('active')) return;
+    var body = document.getElementById('modal-body'); if (!body || !body.querySelector('#attr-s-seal') || body.querySelector('#attrx-flex')) return;
+    var box = document.createElement('div'); box.id = 'attrx-flex'; box.className = 'attrx-flex';
+    box.innerHTML = '<div class="attr-h" style="margin:0 0 8px">' + esc(X('flexHead')) + '</div><div class="attr-note">' + esc(X('fLoading')) + '</div>';
+    body.insertBefore(box, body.firstChild);
+    loadOv().then(function () {
+      if (document.getElementById('attrx-flex') !== box) return;
+      var f = OV.flex || { on: false, start: '06:00', end: '22:00', req: 8, span: 12 };
+      box.innerHTML = '<div class="attr-h" style="margin:0 0 8px">' + esc(X('flexHead')) + '</div>' +
+        '<label class="attr-field" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="attrx-f-on" ' + (f.on ? 'checked' : '') + '> <b id="attrx-f-state">' + esc(X(f.on ? 'flexOn' : 'flexOff')) + '</b></label>' +
+        '<div class="attr-note" id="attrx-f-hint" style="margin-bottom:8px">' + esc(f.on ? X('flexOnHint') : '') + '</div>' +
+        '<div class="attr-grid2"><div class="attr-field"><label>' + esc(X('fStart')) + '</label><input type="time" id="attrx-f-start" value="' + esc(f.start) + '"></div>' +
+        '<div class="attr-field"><label>' + esc(X('fEnd')) + '</label><input type="time" id="attrx-f-end" value="' + esc(f.end) + '"></div>' +
+        '<div class="attr-field"><label>' + esc(X('fReq')) + '</label><input type="number" min="1" max="12" id="attrx-f-req" value="' + esc(f.req) + '"></div>' +
+        '<div class="attr-field"><label>' + esc(X('fSpan')) + '</label><input type="number" min="1" max="24" id="attrx-f-span" value="' + esc(f.span) + '"></div></div>' +
+        '<div id="attrx-f-msg"></div><button type="button" class="btn sm" id="attrx-f-save">' + esc(X('fSave')) + '</button>';
+    });
+  }
+  async function saveFlex() {
+    var g = function (i) { return (document.getElementById(i) || {}).value || ''; }, msg = document.getElementById('attrx-f-msg'), on = !!(document.getElementById('attrx-f-on') || {}).checked;
+    try {
+      await call('a_settings', { settings: { flex_hours: on, flex_window_start: g('attrx-f-start'), flex_window_end: g('attrx-f-end'), flex_required_hours: g('attrx-f-req'), flex_max_span_hours: g('attrx-f-span') } });
+      OV.at = 0; Object.keys(cache).forEach(function (id) { cache[id].at = 0; });
+      if (msg) msg.innerHTML = '<div class="attr-ok">' + esc(X('fSaved')) + '</div>';
+      var st = document.getElementById('attrx-f-state'), hint = document.getElementById('attrx-f-hint');
+      if (st) st.textContent = X(on ? 'flexOn' : 'flexOff'); if (hint) hint.textContent = on ? X('flexOnHint') : '';
+      if (typeof window.attrRefresh === 'function') window.attrRefresh();
+    } catch (e) { if (msg) msg.innerHTML = '<div class="attr-err">' + esc(e && e.code === 'bad_value' ? X('fBad') : ((e && e.code) || 'error')) + '</div>'; }
+  }
+
+  /* ---------------- clicks ---------------- */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('.attrx-lbl, .attrx-date, #attrx-f-save') : null; if (!t) return;
+    if (t.id === 'attrx-f-save') { saveFlex(); return; }
+    if (t.classList.contains('attrx-lbl')) {
+      if (typeof window.attrOpenRecords === 'function') window.attrOpenRecords(t.getAttribute('data-id'), t.getAttribute('data-month'));
+      return;
+    }
+    var body = document.getElementById('modal-body'); if (!body) return;
+    var di = body.querySelector('#attr-c-date'), oi = body.querySelector('#attr-c-out'), ii = body.querySelector('#attr-c-in'); if (!di) return;
+    di.value = t.getAttribute('data-d');
+    di.dispatchEvent(new Event('change', { bubbles: true }));
+    var card = di.closest('.attr-card');
+    if (card) { card.classList.add('attrx-flash'); setTimeout(function () { card.classList.remove('attrx-flash'); }, 1600); try { card.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+    var f = t.getAttribute('data-f') === 'out' ? oi : ii; if (f) { f.focus(); }
+  });
+  document.addEventListener('change', function (ev) {
+    if (ev.target && ev.target.id === 'attrx-f-on') { var st = document.getElementById('attrx-f-state'); if (st) st.textContent = X(ev.target.checked ? 'flexOn' : 'flexOff'); }
+  });
+
+  /* ---------------- keep the labels right after a change (existing functions are wrapped, not edited) ---------------- */
+  function wrapAfter(name, fn) {
+    var orig = window[name]; if (typeof orig !== 'function') return;
+    window[name] = function () { var p = orig.apply(this, arguments); try { fn.apply(this, arguments); } catch (e) {} return p; };
+  }
+  function wrapAfterDone(name, fn) {
+    var orig = window[name]; if (typeof orig !== 'function') return;
+    window[name] = function () { var args = arguments, p = orig.apply(this, args); Promise.resolve(p).then(function () { try { fn.apply(null, args); } catch (e) {} }); return p; };
+  }
+  wrapAfterDone('attrSaveCorrection', function (memberId) { invalidate(memberId); });
+  wrapAfterDone('attrSaveLeave', function (memberId) { invalidate(memberId); });
+  wrapAfter('attrRefresh', function () { OV.at = 0; Object.keys(cache).forEach(function (id) { cache[id].at = 0; }); });
+
+  /* ---------------- watch the page ---------------- */
+  var timer = null;
+  function scan() { scanModal(); scanSettings(); paintLabels(); }
+  new MutationObserver(function () {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; try { scan(); } catch (e) { console.error('attrx scan', e); } }, 60);
+  }).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
 
