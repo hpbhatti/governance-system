@@ -1649,6 +1649,8 @@ document.addEventListener('click', function(e) {
       consentTitle: 'Before you start', consentText: 'To record your remote attendance, the system saves the time of each check-in and check-out, the date, your device type and your network address. This is used only for your monthly timesheet and for company records, and it is kept for 5 years. Each month you will confirm and sign your timesheet.',
       consentBtn: 'I understand and agree',
       hrsTitle: 'Your working hours', hrsOff: 'Official hours', hrsIn: 'Check in', hrsOut: 'Check out', hrsBrk: 'Break', hrsMin: 'minutes', hrsDays: 'Working days', hrsUntil: 'until', hrsTo: 'to',
+      hrsFlex: 'Flexible hours', hrsWin: 'Allowed window', hrsReq: 'Required net hours per day', hrsSpan: 'Longest time from check-in to check-out', hrsNetH: 'net hours',
+      hrsFlexNote: function (h, a, b, s) { return 'You may work at any time inside the window. You must complete ' + h + ' net hours on each working day. A day with fewer net hours is recorded as a short day. Checking in before ' + a + ' or checking out after ' + b + ' is recorded as outside the window. More than ' + s + ' hours between check-in and check-out is recorded as a long span. Weekends and holidays are days off.'; },
       hrsNote: function (a, b) { return 'Checking in after ' + a + ' is recorded as late. Checking out before ' + b + ' is recorded as early departure. Weekends and holidays are days off.'; },
       dn: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       cl_present: 'Present', cl_off: 'Weekend / holiday', cl_absent: 'Absent', tapDay: 'Tap a day to see its details.', noDayRec: 'No record for this day.', dayOff: 'Weekend or holiday', dayHol: 'Holiday', dayAbs: 'Absent',
@@ -1662,7 +1664,7 @@ document.addEventListener('click', function(e) {
       workDone: 'Work completed this month', noRows: 'No records for this month yet.',
       sheets: 'Your timesheets', docNo: 'Document', status: 'Status', pdfMail: 'PDF sent by email',
       st_draft: 'Waiting for your signature', st_awaiting_approver: 'Waiting for approval', st_approved: 'Approved and locked',
-      f_late: 'Late', f_missing: 'No check-out', f_early: 'Left early', f_newdev: 'New device', f_corrected: 'Corrected', f_overtime: 'Overtime', f_weekend: 'Weekend', f_holiday: 'Holiday', f_leave: 'Leave',
+      f_late: 'Late', f_short: 'Short day', f_outside: 'Outside window', f_longspan: 'Long span', short: 'Short days', f_missing: 'No check-out', f_early: 'Left early', f_newdev: 'New device', f_corrected: 'Corrected', f_overtime: 'Overtime', f_weekend: 'Weekend', f_holiday: 'Holiday', f_leave: 'Leave',
       approver_manager: 'Your approver: your manager', approver_admin: 'Your approver: the administration',
       mgrIntro: 'Remote worker', mgrNone: 'No timesheets yet.', mgrReview: 'Review and approve', mgrTitle: 'Approve timesheet', fullName: 'Your full name', fullNameHint: 'Type your full name as it will appear on the signature.', approveBtn: 'Approve and sign',
       empId: 'Employee ID', emailL: 'Email', workMode: 'Work mode', remote: 'Remote', signDirect: 'You confirm and sign here. No code is needed.',
@@ -1680,6 +1682,8 @@ document.addEventListener('click', function(e) {
       consentTitle: 'قبل أن تبدأ', consentText: 'لتسجيل حضورك عن بُعد، يحفظ النظام وقت كل حضور وانصراف، والتاريخ، ونوع جهازك وعنوان شبكتك. تُستخدم هذه البيانات لكشف الحضور الشهري وسجلات الشركة فقط، وتُحفظ لمدة 5 سنوات. وفي نهاية كل شهر ستؤكد كشفك وتوقّع عليه.',
       consentBtn: 'أفهم وأوافق',
       hrsTitle: 'ساعات عملك', hrsOff: 'ساعات العمل الرسمية', hrsIn: 'تسجيل الحضور', hrsOut: 'تسجيل الانصراف', hrsBrk: 'الاستراحة', hrsMin: 'دقيقة', hrsDays: 'أيام العمل', hrsUntil: 'حتى', hrsTo: 'إلى',
+      hrsFlex: 'ساعات العمل المرنة', hrsWin: 'النطاق المسموح', hrsReq: 'الساعات الصافية المطلوبة يوميًا', hrsSpan: 'أطول مدة بين الحضور والانصراف', hrsNetH: 'ساعات صافية',
+      hrsFlexNote: function (h, a, b, s) { return 'يمكنك العمل في أي وقت داخل النطاق. يجب أن تُكمل ' + h + ' ساعات صافية في كل يوم عمل. اليوم الذي تقل فيه الساعات الصافية يُسجَّل يومًا ناقصًا. تسجيل الحضور قبل ' + a + ' أو الانصراف بعد ' + b + ' يُسجَّل خارج النطاق. مرور أكثر من ' + s + ' ساعة بين الحضور والانصراف يُسجَّل مدة طويلة. عطلة نهاية الأسبوع والعطل الرسمية أيام راحة.'; },
       hrsNote: function (a, b) { return 'تسجيل الحضور بعد ' + a + ' يُسجَّل تأخراً. تسجيل الانصراف قبل ' + b + ' يُسجَّل انصرافاً مبكراً. نهاية الأسبوع والعطل الرسمية أيام راحة.'; },
       dn: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
       cl_present: 'حاضر', cl_off: 'عطلة / إجازة رسمية', cl_absent: 'غياب', tapDay: 'اضغط على يوم لعرض تفاصيله.', noDayRec: 'لا يوجد سجل لهذا اليوم.', dayOff: 'عطلة نهاية الأسبوع أو عطلة رسمية', dayHol: 'عطلة رسمية', dayAbs: 'غياب',
@@ -1693,7 +1697,7 @@ document.addEventListener('click', function(e) {
       workDone: 'الأعمال المنجزة هذا الشهر', noRows: 'لا توجد سجلات لهذا الشهر بعد.',
       sheets: 'كشوفك', docNo: 'المستند', status: 'الحالة', pdfMail: 'تم إرسال PDF بالبريد',
       st_draft: 'بانتظار توقيعك', st_awaiting_approver: 'بانتظار الاعتماد', st_approved: 'معتمد ومقفل',
-      f_late: 'تأخر', f_missing: 'بلا انصراف', f_early: 'انصراف مبكر', f_newdev: 'جهاز جديد', f_corrected: 'مصحّح', f_overtime: 'إضافي', f_weekend: 'عطلة أسبوعية', f_holiday: 'عطلة رسمية', f_leave: 'إجازة',
+      f_late: 'تأخر', f_short: 'يوم ناقص', f_outside: 'خارج النطاق', f_longspan: 'مدة طويلة', short: 'أيام ناقصة', f_missing: 'بلا انصراف', f_early: 'انصراف مبكر', f_newdev: 'جهاز جديد', f_corrected: 'مصحّح', f_overtime: 'إضافي', f_weekend: 'عطلة أسبوعية', f_holiday: 'عطلة رسمية', f_leave: 'إجازة',
       approver_manager: 'جهة الاعتماد: مديرك', approver_admin: 'جهة الاعتماد: الإدارة',
       mgrIntro: 'موظف عن بُعد', mgrNone: 'لا توجد كشوف بعد.', mgrReview: 'مراجعة واعتماد', mgrTitle: 'اعتماد الكشف', fullName: 'اسمك الكامل', fullNameHint: 'اكتب اسمك الكامل كما سيظهر مع التوقيع.', approveBtn: 'اعتماد وتوقيع',
       empId: 'الرقم الوظيفي', emailL: 'البريد الإلكتروني', workMode: 'نمط العمل', remote: 'عن بُعد', signDirect: 'تؤكد وتوقّع هنا مباشرة. لا حاجة لرمز.',
@@ -1819,9 +1823,11 @@ document.addEventListener('click', function(e) {
 
   // ---------- shared renderers ----------
   function msgBox(el, kind, text) { var m = el.querySelector('.attx-msg'); if (!m) { m = document.createElement('div'); m.className = 'attx-msg'; el.appendChild(m); } m.className = 'attx-msg ' + kind; m.textContent = text; }
+  // Flexible hours: true when this timesheet was made under the flexible hours rule (the setting is off by default)
+  function isFlexD(d) { return !!((d && d.content && d.content.settings && d.content.settings.flex) || (d && d.settings && d.settings.flex)); }
   function tilesHtml(c) {
     var t = (c && c.totals) || {};
-    var items = [['days', t.days], ['leave', t.leave], ['absent', t.absent], ['late', t.late], ['missing', t.missing]].map(function (x) { return '<div class="attx-tile"><b>' + esc(x[1] == null ? 0 : x[1]) + '</b><span>' + esc(L(x[0])) + '</span></div>'; });
+    var items = [['days', t.days], ['leave', t.leave], ['absent', t.absent], (c && c.settings && c.settings.flex ? ['short', t.short] : ['late', t.late]), ['missing', t.missing]].map(function (x) { return '<div class="attx-tile"><b>' + esc(x[1] == null ? 0 : x[1]) + '</b><span>' + esc(L(x[0])) + '</span></div>'; });
     items.push('<div class="attx-tile"><b>' + esc(fmtMin(t.workedMin)) + '</b><span>' + esc(L('worked')) + '</span></div>');
     items.push('<div class="attx-tile"><b>' + esc(fmtMin(t.expectedMin)) + '</b><span>' + esc(L('expected')) + '</span></div>');
     items.push('<div class="attx-tile"><b>' + esc(fmtMin(t.diffMin)) + '</b><span>' + esc(L('diff')) + '</span></div>');
@@ -1932,7 +1938,7 @@ document.addEventListener('click', function(e) {
     var p = ds.split('-'), wdn = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay(), off = wk.indexOf(wdn) >= 0 || hol;
     var cls = '', from = d.enabledFrom || '0000-00-00';
     if (r && r.leave) cls = 'attx-clv';
-    else if (r && r.in) { var f = r.flags || []; cls = f.indexOf('early') >= 0 ? 'attx-cer' : (f.indexOf('late') >= 0 || f.indexOf('missing') >= 0 ? 'attx-cla' : 'attx-cok'); }
+    else if (r && r.in) { var f = r.flags || []; cls = (f.indexOf('early') >= 0 || f.indexOf('outside') >= 0 || f.indexOf('longspan') >= 0) ? 'attx-cer' : (f.indexOf('late') >= 0 || f.indexOf('missing') >= 0 || f.indexOf('short') >= 0 ? 'attx-cla' : 'attx-cok'); }
     else if (off) cls = 'attx-cwk';
     else if (ds < d.today && ds >= from) cls = 'attx-cab';
     return cls;
@@ -1949,7 +1955,7 @@ document.addEventListener('click', function(e) {
       if (ds === d.today) cls += ' attx-ctd'; if (ds === S.sel) cls += ' attx-csel';
       h += '<button type="button" class="attx-cd ' + cls + '" data-attx-day="' + ds + '">' + k + sm + '</button>';
     }
-    h += '</div><div class="attx-clg">' + [['attx-cok', 'cl_present'], ['attx-cla', 'f_late'], ['attx-cer', 'f_early'], ['attx-clv', 'f_leave'], ['attx-cab', 'cl_absent'], ['attx-cwk', 'cl_off']].map(function (x) {
+    h += '</div><div class="attx-clg">' + [['attx-cok', 'cl_present']].concat(isFlexD(d) ? [['attx-cla', 'f_short'], ['attx-cer', 'f_outside']] : [['attx-cla', 'f_late'], ['attx-cer', 'f_early']]).concat([['attx-clv', 'f_leave'], ['attx-cab', 'cl_absent'], ['attx-cwk', 'cl_off']]).map(function (x) {
       return '<span><i class="attx-cd ' + x[0] + '" style="height:10px;width:10px;padding:0;border-width:1px"></i>' + esc(L(x[1])) + '</span>'; }).join('') + '</div>';
     return h + '<div class="attx-cdet" id="attx-cdet">' + calDetail(d) + '</div>';
   }
@@ -1973,8 +1979,20 @@ document.addEventListener('click', function(e) {
     if (w.length > 2 && contig) return n[w[0]] + ' – ' + n[w[w.length - 1]];
     return w.map(function (x) { return n[x]; }).join(lang() === 'ar' ? '، ' : ', ');
   }
+  // Flexible hours box (shown only when the switch is on in the Admin settings)
+  function flexHoursBox(st) {
+    var f = st.flex, b = +st.brk || 0;
+    return '<div class="attx-hrs"><b class="t">' + esc(L('hrsTitle')) + ' · ' + esc(L('hrsFlex')) + '</b>' +
+      '<div class="r"><span>' + esc(L('hrsWin')) + '</span><b>' + esc(f.from) + ' – ' + esc(f.to) + '</b></div>' +
+      '<div class="r"><span>' + esc(L('hrsReq')) + '</span><b>' + esc(f.req) + '</b></div>' +
+      '<div class="r"><span>' + esc(L('hrsSpan')) + '</span><b>' + esc(f.span) + '</b></div>' +
+      (b > 0 ? '<div class="r"><span>' + esc(L('hrsBrk')) + '</span><b>' + b + ' ' + esc(L('hrsMin')) + '</b></div>' : '') +
+      (hrsDays(st) ? '<div class="r"><span>' + esc(L('hrsDays')) + '</span><b style="direction:inherit">' + esc(hrsDays(st)) + '</b></div>' : '') +
+      '<div class="n">' + esc(L('hrsFlexNote')(f.req, f.from, f.to, f.span)) + '</div></div>';
+  }
   function hoursBox(d, full) {
     var st = d && d.settings; if (!st || !st.start || !st.end) return '';
+    if (st.flex) return flexHoursBox(st);
     var s = hrsMin(st.start), e = hrsMin(st.end), g = +st.grace || 0, b = +st.brk || 0, lateAt = hrsFmt(s + g), earlyAt = hrsFmt(e - 30);
     var h = '<div class="attx-hrs"><b class="t">' + esc(L('hrsTitle')) + '</b>' +
       '<div class="r"><span>' + esc(L('hrsOff')) + '</span><b>' + esc(st.start) + ' – ' + esc(st.end) + '</b></div>' +
@@ -1987,6 +2005,7 @@ document.addEventListener('click', function(e) {
   }
   function hoursLine(d) {
     var st = d && d.settings; if (!st || !st.start || !st.end) return '';
+    if (st.flex) return '<div class="attx-hrs-s">' + esc(L('hrsFlex')) + ' ' + esc(st.flex.from) + ' – ' + esc(st.flex.to) + ' · ' + esc(st.flex.req) + ' ' + esc(L('hrsNetH')) + '</div>';
     var g = +st.grace || 0;
     return '<div class="attx-hrs-s">' + esc(L('hrsIn')) + ' ' + esc(st.start) + (g ? ' (' + esc(L('hrsUntil')) + ' ' + hrsFmt(hrsMin(st.start) + g) + ')' : '') + ' · ' + esc(L('hrsOut')) + ' ' + esc(st.end) + '</div>';
   }
